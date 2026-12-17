@@ -26,4 +26,15 @@ class DashboardTest extends TestCase
 
         $this->get(route('petani.dashboard'))->assertOk();
     }
+
+    public function test_unverified_users_can_visit_the_dashboard_without_email_verification()
+    {
+        $user = User::factory()->unverified()->create();
+        $this->actingAs($user);
+
+        $response = $this->get(route('dashboard'));
+        $response->assertRedirect(route('petani.dashboard'));
+
+        $this->get(route('petani.dashboard'))->assertOk();
+    }
 }

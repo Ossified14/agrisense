@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\Sensor\Http\Controllers\SensorController;
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     // Admin-only sensor management routes (registered before {sensor} wildcard)
     Route::middleware('role:admin')->group(function () {
         Route::get('sensors/create', [SensorController::class, 'create'])->name('sensor.create');
